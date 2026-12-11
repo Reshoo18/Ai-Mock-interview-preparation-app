@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { IoArrowBack } from "react-icons/io5";
 import axiosInstance from "../../utils/axiosinstance";
 
 const InterviewSetup = () => {
@@ -11,7 +12,7 @@ const InterviewSetup = () => {
 
   const [loading, setLoading] = useState(false);
 
-  // 🔥 START INTERVIEW
+  // START INTERVIEW
   const startInterview = async () => {
     try {
       setLoading(true);
@@ -46,7 +47,17 @@ const InterviewSetup = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#020617] flex items-center justify-center p-6">
+    <div className="relative min-h-screen bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#020617] flex items-center justify-center p-6 pt-24">
+
+      {/* BACK TO DASHBOARD */}
+      <button
+        onClick={() => navigate("/dashboard")}
+        disabled={loading}
+        className="absolute top-6 left-6 flex items-center gap-2 text-white bg-white/10 hover:bg-white/20 px-4 py-3 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer disabled:opacity-50"
+      >
+        <IoArrowBack size={22} />
+        <span>Back to Dashboard</span>
+      </button>
 
       <div className="w-full max-w-xl bg-white/10 backdrop-blur-lg border border-white/10 rounded-3xl p-8 shadow-2xl">
 
@@ -108,7 +119,7 @@ const InterviewSetup = () => {
           />
         </div>
 
-        {/* BUTTON */}
+        {/* START INTERVIEW BUTTON */}
         <button
           onClick={startInterview}
           disabled={loading}
