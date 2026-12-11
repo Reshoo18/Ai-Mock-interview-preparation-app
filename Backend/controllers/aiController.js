@@ -13,25 +13,28 @@ const callGroq = async (prompt, temperature = 0.7) => {
     throw new Error("GROQ_API_KEY is missing");
   }
 
-  const response = await fetch(GROQ_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: GROQ_MODEL,
-      messages: [
-        {
-          role: "user",
-          content: prompt,
-        },
-      ],
-      temperature,
-    }),
-  });
+ const response = await fetch(GROQ_URL, {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    model: GROQ_MODEL,
+    messages: [
+      {
+        role: "user",
+        content: prompt,
+      },
+    ],
+    temperature,
+    reasoning_effort: "low",
+    max_completion_tokens: 4096,
+  }),
+  signal: AbortSignal.timeout(60000),
+});
 
-  const result = await response.json();
+const result = await response.json();
 
   if (!response.ok) {
     console.error("❌ Groq API Error:", response.status, result);
