@@ -1,20 +1,20 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { IoArrowBack } from "react-icons/io5";
 
 const MeetingPage = () => {
 
   const navigate = useNavigate();
 
-  const [roomId, setRoomId] =
-    useState("");
+  const [roomId, setRoomId] = useState("");
 
   // CREATE
   const createMeeting = () => {
 
-    const id =
-      Math.random()
-        .toString(36)
-        .substring(2, 8);
+    const id = Math.random()
+      .toString(36)
+      .substring(2, 8);
 
     console.log("NEW ROOM:", id);
 
@@ -33,7 +33,16 @@ const MeetingPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0f172a] via-[#111827] to-black">
+    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0f172a] via-[#111827] to-black">
+
+      {/* BACK TO DASHBOARD */}
+      <button
+        onClick={() => navigate("/dashboard")}
+        className="absolute top-6 left-6 flex items-center gap-2 text-white bg-white/10 hover:bg-white/20 px-4 py-3 rounded-xl border border-white/10 transition-all duration-300 cursor-pointer"
+      >
+        <IoArrowBack size={22} />
+        <span>Back to Dashboard</span>
+      </button>
 
       <div className="w-[430px] bg-white/10 backdrop-blur-xl rounded-3xl p-10 border border-white/10 shadow-2xl">
 
